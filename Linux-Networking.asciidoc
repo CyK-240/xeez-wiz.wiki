@@ -1,0 +1,16 @@
+# view ip address:
+
+ip addr 
+
+## ip address options:
+### ("add", "flush", "del", "show") + device (i.e. lo1, eth0)
+### example - "ip addr show (device)"
+
+# List interfaces
+
+link show
+
+## link show options: ("show","add","set","del")
+## "link show set (interface) + (up/down)
+## example - "ip link set eth0 down"
+
