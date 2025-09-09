@@ -1,16 +1,51 @@
 # view ip address:
 
-ip addr 
+ip addr 'or' ip a'
 
 ## ip address options:
 ### ("add", "flush", "del", "show") + device (i.e. lo1, eth0)
 ### example - "ip addr show (device)"
+
+# View Neighbor/Peer
+
+ip n
 
 # List interfaces
 
 link show
 
 ## link show options: ("show","add","set","del")
-## "link show set (interface) + (up/down)
+## "ip link set (interface) + (up/down)"
 ## example - "ip link set eth0 down"
+
+# IP Route
+## view and manage routing table
+
+ip route 'or' ip r
+
+## subcommand optons ("del","show","add","change")
+## example "ip route (subcommand) (x.x.x.x/CIDR) via (x.x.x.x)" 'or' "ip route (subcommand) (x.x.x.x/cidr) dev (interface)"
+
+# Socket Statistics
+## Displays network statistics
+
+ss
+
+## command syntax: "ss (options) (filters)" 
+### Options: by protocol. Filters: by state
+### Flags: "-s"(summary), "-u"(UDP), "-t"(TCP), "-4"(ipv4), "-6"(ipv6) "-l"(listening)
+
+# View Wireless Interfaces
+
+iwconfig
+
+# netplan
+
+# References
+https://phoenixnap.com/kb/linux-network-commands
+https://www.redhat.com/en/blog/7-great-network-commands
+
+
+
+
 
