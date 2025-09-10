@@ -1,6 +1,6 @@
 # view ip address:
 
-ip addr 'or' ip a'
+*ip addr* 'or' *ip a*
 
 ## ip address options:
 ### ("add", "flush", "del", "show") + device (i.e. lo1, eth0)
@@ -8,11 +8,11 @@ ip addr 'or' ip a'
 
 # View Neighbor/Peer
 
-ip n
+*ip n*
 
 # List interfaces
 
-link show
+*ip link show*
 
 ## link show options: ("show","add","set","del")
 ## "ip link set (interface) + (up/down)"
@@ -21,7 +21,7 @@ link show
 # IP Route
 ## view and manage routing table
 
-ip route 'or' ip r
+*ip route* 'or' *ip r*
 
 ## subcommand optons ("del","show","add","change")
 ## example "ip route (subcommand) (x.x.x.x/CIDR) via (x.x.x.x)" 'or' "ip route (subcommand) (x.x.x.x/cidr) dev (interface)"
@@ -29,7 +29,7 @@ ip route 'or' ip r
 # Socket Statistics
 ## Displays network statistics
 
-ss
+*ss*
 
 ## command syntax: "ss (options) (filters)" 
 ### Options: by protocol. Filters: by state
@@ -38,9 +38,29 @@ ss
 
 # View Wireless Interfaces
 
-iwconfig
+*iwconfig*
 
 # netplan
+
+# IPv4 Forwarding (enable)
+
+*sudo sysctl -w net.ipv4.ip_forward=1*
+
+##persistent change > "sudo nano /etc/sysctl.conf" > sudo sysctl -p
+
+# IPTABLES w/NAT
+
+#Masquerade outbound traffic
+
+*sudo iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE*
+
+#Allow established connections to return
+
+*sudo iptables -A FORWARD -i eth0 -o eth1 -m state --state RELATED,ESTABLISHED -j ACCEPT*
+
+#Allow LAN traffic to go out
+
+*sudo iptables -A FORWARD -i eth1 -o eth0 -j ACCEPT*
 
 # References
 https://phoenixnap.com/kb/linux-network-commands
