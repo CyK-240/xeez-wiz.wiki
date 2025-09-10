@@ -34,6 +34,7 @@ ss
 ## command syntax: "ss (options) (filters)" 
 ### Options: by protocol. Filters: by state
 ### Flags: "-s"(summary), "-u"(UDP), "-t"(TCP), "-4"(ipv4), "-6"(ipv6) "-l"(listening)
+#### "ss -tuln" (shows listening TCP/UDP ports)
 
 # View Wireless Interfaces
 
