@@ -62,6 +62,12 @@
 
 *sudo iptables -A FORWARD -i eth1 -o eth0 -j ACCEPT*
 
+# SSH
+
+## SSH Local Forwarding
+
+
+
 # References
 https://phoenixnap.com/kb/linux-network-commands
 https://www.redhat.com/en/blog/7-great-network-commands
